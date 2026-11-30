@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tiktok/
+
+Sitemap: https://abg-nathaliemendoza.github.io/sitemap.xml

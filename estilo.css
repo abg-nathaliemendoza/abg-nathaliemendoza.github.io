@@ -29,3 +29,9 @@ h2 { font: 700 22px/1.3 var(--titulos); color: var(--azul); margin: 0 0 12px; }
 footer { border-top: 1px solid var(--linea); }
 footer .env { padding-block: 20px 28px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--suave); font-size: 14px; }
 .tel { white-space: nowrap; }
+a.area { text-decoration: none; color: inherit; border-color: var(--dorado); }
+a.area:hover h3 { text-decoration: underline; }
+.datos { display: grid; gap: 6px; }
+.datos p { margin: 0; }
+.legal h2 { margin-bottom: 0; }
+.legal p { margin: 0; }
