@@ -1,6 +1,6 @@
 # Nathalie Mendoza Jiménez - Abogada (Chiquinquirá, Boyacá, Colombia)
 
-> Abogada con oficina en Chiquinquirá, Boyacá. Atiende cuatro áreas: derecho de familia (divorcios en notaría o juzgado, cuota alimentaria, custodia y visitas, unión marital de hecho, sucesiones), derecho civil (cobro de pagarés y letras, pertenencia, arriendos), derecho laboral (despidos, liquidaciones, accidentes de trabajo) y derecho constitucional (tutelas, derechos de petición).
+> Abogada con oficina en Chiquinquirá, Boyacá. Atiende cuatro áreas: derecho de familia (divorcios en notaría o juzgado, cuota alimentaria, custodia y visitas, unión marital de hecho, sucesiones), derecho civil (cobro de pagarés y letras, procesos ejecutivos, pertenencia, insolvencia de persona natural no comerciante, procesos divisorios, contratos, arriendos), derecho laboral (despidos, liquidaciones, contrato realidad, pensiones, seguridad social, accidentes de trabajo) y derecho constitucional (tutelas, derechos de petición, hábeas data, acciones populares, hábeas corpus).
 
 - Dirección: Calle 15 # 7-70, Chiquinquirá, Boyacá, Colombia
 - Teléfono y WhatsApp: +57 312 552 7904
@@ -11,9 +11,9 @@
 ## Páginas
 - [Inicio](https://abg-nathaliemendoza.github.io/): datos de la oficina y áreas de atención
 - [Abogada de familia en Chiquinquirá](https://abg-nathaliemendoza.github.io/familia.html): divorcio, cuota alimentaria, custodia, unión marital y sucesiones
-- [Abogada civil en Chiquinquirá](https://abg-nathaliemendoza.github.io/civil.html): cobro de pagarés y letras, pertenencia, arriendos
-- [Abogada laboral en Chiquinquirá](https://abg-nathaliemendoza.github.io/laboral.html): despidos, liquidaciones, accidentes de trabajo
-- [Tutelas y derechos de petición en Chiquinquirá](https://abg-nathaliemendoza.github.io/constitucional.html)
+- [Abogada civil en Chiquinquirá](https://abg-nathaliemendoza.github.io/civil.html): cobro de pagarés y letras, pertenencia, insolvencia, procesos divisorios, contratos, arriendos
+- [Abogada laboral en Chiquinquirá](https://abg-nathaliemendoza.github.io/laboral.html): despidos, liquidaciones, contrato realidad, pensiones, seguridad social, accidentes de trabajo
+- [Tutelas y derechos de petición en Chiquinquirá](https://abg-nathaliemendoza.github.io/constitucional.html): tutela, derecho de petición, hábeas data, acción popular, hábeas corpus
 
 ## Redes
 - [Instagram](https://www.instagram.com/nathalie.mendoza.abogada/)
