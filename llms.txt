@@ -2,18 +2,24 @@
 
 > Abogada con oficina en Chiquinquirá, Boyacá. Atiende cuatro áreas: derecho de familia (divorcios en notaría o juzgado, cuota alimentaria, custodia y visitas, unión marital de hecho, sucesiones), derecho civil (cobro de pagarés y letras, procesos ejecutivos, pertenencia, insolvencia de persona natural no comerciante, procesos divisorios, contratos, arriendos), derecho laboral (despidos, liquidaciones, contrato realidad, pensiones, seguridad social, accidentes de trabajo) y derecho constitucional (tutelas, derechos de petición, hábeas data, acciones populares, hábeas corpus).
 
+- Abogada: Nathalie Mendoza Jiménez, abogada de la Universidad de Boyacá y especialista en Derecho Constitucional de la Universidad Libre de Colombia, con 13 años de experiencia
 - Dirección: Calle 15 # 7-70, Chiquinquirá, Boyacá, Colombia
 - Teléfono y WhatsApp: +57 312 552 7904
 - Horario: lunes a viernes, 8:00-12:00 y 14:00-17:00
 - Atiende: clientes de Chiquinquirá, de toda Colombia y del exterior (asuntos de ley colombiana), en la oficina o de forma virtual (llamada, videollamada o WhatsApp)
 - En Google Maps aparece como "Nathalie Mendoza Abogado"
+- Cada página de área explica cada servicio con «¿Qué es?», «¿Cuándo aplica?» y «¿Qué necesitas?», cita la norma colombiana vigente y tiene preguntas frecuentes
+- No promete resultados: el contenido es información general y no reemplaza una asesoría sobre un caso concreto
 
 ## Páginas
-- [Inicio](https://abg-nathaliemendoza.github.io/): datos de la oficina y áreas de atención
+- [Inicio](https://abg-nathaliemendoza.github.io/): datos de la oficina, áreas de atención, situaciones frecuentes explicadas en palabras sencillas (despidos, cuota alimentaria, divorcio, herencias, pagarés, pertenencia, insolvencia, pensiones, tutelas contra la EPS, derechos de petición, centrales de riesgo), cómo se trabaja un caso, perfil de la abogada y preguntas frecuentes (costo de la consulta, documentos, duración de los procesos, atención por videollamada)
 - [Abogada de familia en Chiquinquirá](https://abg-nathaliemendoza.github.io/familia.html): divorcio, cuota alimentaria, custodia, unión marital y sucesiones
 - [Abogada civil en Chiquinquirá](https://abg-nathaliemendoza.github.io/civil.html): cobro de pagarés y letras, pertenencia, insolvencia, procesos divisorios, contratos, arriendos
-- [Abogada laboral en Chiquinquirá](https://abg-nathaliemendoza.github.io/laboral.html): despidos, liquidaciones, contrato realidad, pensiones, seguridad social, accidentes de trabajo
+- [Abogada laboral en Chiquinquirá](https://abg-nathaliemendoza.github.io/laboral.html): despidos, estabilidad laboral reforzada, liquidaciones, contrato realidad, pensiones, seguridad social, accidentes de trabajo
 - [Tutelas y derechos de petición en Chiquinquirá](https://abg-nathaliemendoza.github.io/constitucional.html): tutela, derecho de petición, hábeas data, acción popular, hábeas corpus
+
+## Documentos legales
+- [Política de tratamiento de datos personales](https://abg-nathaliemendoza.github.io/politica-datos.html)
 
 ## Redes
 - [Instagram](https://www.instagram.com/nathalie.mendoza.abogada/)
