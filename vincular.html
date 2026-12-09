@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Vincular WhatsApp · Asistente del despacho</title>
+<link rel="icon" href="icono.png">
+<style>
+  :root { --azul:#00253B; --texto:#1d2a33; --suave:#5b6b76; --ok:#1f7a4d; --mal:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto);
+         background:#f4f6f8; line-height:1.55; }
+  main { max-width:620px; margin:40px auto; padding:32px; background:#fff; border-radius:14px;
+         box-shadow:0 4px 24px rgba(0,37,59,.08); }
+  h1 { color:var(--azul); font-size:1.5rem; margin:0 0 8px; }
+  p, li { font-size:1rem; }
+  ol { padding-left:1.2rem; }
+  .boton { display:inline-flex; align-items:center; gap:10px; margin:18px 0 8px; padding:14px 22px;
+           border:0; border-radius:10px; background:#1877F2; color:#fff; font-size:1.05rem; font-weight:600;
+           cursor:pointer; }
+  .boton:disabled { background:#9bb7dd; cursor:default; }
+  #estado { margin-top:18px; padding:14px 16px; border-radius:10px; background:#eef2f5; display:none;
+            white-space:pre-line; }
+  #estado.ok { background:#e6f4ec; color:var(--ok); }
+  #estado.mal { background:#fbeaea; color:var(--mal); }
+  .nota { color:var(--suave); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Conectar el WhatsApp del despacho al asistente</h1>
+  <p>Esta página es privada. Sirve para conectar la línea de la oficina, que usa la app WhatsApp Business,
+     con el asistente automático. Usted podrá seguir usando la app en el celular como siempre.</p>
+  <ol>
+    <li>Tenga a la mano el celular de la oficina, con WhatsApp Business abierto y actualizado.</li>
+    <li>Haga clic en el botón azul e inicie sesión con su Facebook.</li>
+    <li>Elija <b>«Conectar tu app WhatsApp Business existente»</b> y escriba el número de la oficina.</li>
+    <li>En el celular aparecerá un aviso o un código QR: acéptelo.
+        Cuando pregunte si desea compartir el historial de chats, elija <b>no compartirlo</b>.</li>
+  </ol>
+  <button class="boton" id="vincular" type="button" disabled>Conectar con Facebook</button>
+  <div id="estado" role="status" aria-live="polite"></div>
+  <p class="nota">Despacho de la abogada Nathalie Mendoza Jiménez · Chiquinquirá.
+     <a href="politica-datos.html">Tratamiento de datos personales</a>.</p>
+</main>
+
+<script>
+(function () {
+  var APP_ID = '1130938833262849';
+  var CONFIG_ID = '1302474768746142';
+  var SERVIDOR = 'https://asistente-939164147443.us-east1.run.app/onboarding';
+  var clave = (location.hash.match(/k=([A-Za-z0-9_-]+)/) || [])[1] || '';
+  var boton = document.getElementById('vincular');
+  var estado = document.getElementById('estado');
+  var sesion = null, codigo = null, enviado = false;
+
+  function mostrar(txt, tipo) {
+    estado.textContent = txt;
+    estado.className = tipo || '';
+    estado.style.display = 'block';
+  }
+
+  if (!clave) {
+    mostrar('Este enlace está incompleto. Pida a Giovanni el enlace correcto.', 'mal');
+    return;
+  }
+
+  // Información de la sesión que envía Meta al terminar (cuenta y número elegidos).
+  window.addEventListener('message', function (ev) {
+    if (!/(^|\.)facebook\.com$/.test(new URL(ev.origin).hostname)) return;
+    var d;
+    try { d = JSON.parse(ev.data); } catch (e) { return; }
+    if (!d || d.type !== 'WA_EMBEDDED_SIGNUP') return;
+    if (d.event === 'FINISH' || d.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING' ||
+        d.event === 'FINISH_ONLY_WABA') {
+      sesion = d.data || {};
+      sesion.evento = d.event;
+      enviar();
+    } else if (d.event === 'CANCEL') {
+      mostrar('El proceso se cerró antes de terminar. Puede intentarlo de nuevo con el botón azul.', 'mal');
+      boton.disabled = false;
+    } else if (d.event === 'ERROR') {
+      mostrar('Meta informó un error: ' + ((d.data && d.data.error_message) || 'sin detalle') +
+              '. Tome una captura de pantalla y envíesela a Giovanni.', 'mal');
+      boton.disabled = false;
+    }
+  });
+
+  function enviar() {
+    if (enviado || !sesion || !codigo) return;
+    enviado = true;
+    var waba = sesion.waba_id || (sesion.messaging_account_ids || [])[0] || '';
+    mostrar('Conectando la cuenta con el asistente… no cierre esta página.');
+    fetch(SERVIDOR, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Onboarding-Key': clave },
+      body: JSON.stringify({ code: codigo, waba_id: waba, phone_number_id: sesion.phone_number_id || '',
+                             business_id: sesion.business_id || '', evento: sesion.evento })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (r.ok) {
+        var n = (r.numero && r.numero.display_phone_number) || '';
+        mostrar('✅ ¡Listo! El número ' + n + ' quedó conectado al asistente.\n' +
+                'Ya puede cerrar esta página. Siga usando WhatsApp Business en el celular como siempre.', 'ok');
+      } else {
+        mostrar('⚠️ La conexión no terminó bien. Tome una captura de pantalla y envíesela a Giovanni.\n' +
+                JSON.stringify(r.pasos || r.error || r), 'mal');
+      }
+    }).catch(function () {
+      mostrar('⚠️ No se pudo comunicar con el asistente. Tome una captura y envíesela a Giovanni.', 'mal');
+    });
+  }
+
+  window.fbAsyncInit = function () {
+    FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: false, version: 'v23.0' });
+    boton.disabled = false;
+  };
+
+  boton.addEventListener('click', function () {
+    boton.disabled = true;
+    sesion = null; codigo = null; enviado = false;
+    mostrar('Se abrió la ventana de Meta. Siga los pasos allí.');
+    FB.login(function (resp) {
+      if (resp.authResponse && resp.authResponse.code) {
+        codigo = resp.authResponse.code;
+        enviar();
+      } else if (!sesion) {
+        mostrar('No se completó el inicio de sesión. Puede intentarlo de nuevo con el botón azul.', 'mal');
+        boton.disabled = false;
+      }
+    }, {
+      config_id: CONFIG_ID,
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' }
+    });
+  });
+
+  var s = document.createElement('script');
+  s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
+  s.src = 'https://connect.facebook.net/es_LA/sdk.js';
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
